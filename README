@@ -1,52 +1,113 @@
-Objašnjivost dubokih modela u klasifikaciji medicinskih slika
-Projekt iz kolegija Računalni vid na Sveučilištu u Slavonskom Brodu istražuje primjenu dubokog učenja i objašnjive umjetne inteligencije (Explainable Artificial Intelligence – XAI) u klasifikaciji rendgenskih snimki pluća.
-Opis projekta
-Za binarnu klasifikaciju rendgenskih snimki koristi se konvolucijska neuronska mreža ResNet18. Model razlikuje dvije klase:
-- NORMAL (0) – snimke označene kao normalne
-- PNEUMONIA (1) – snimke označene kao upala pluća
-Uz klasifikaciju, projekt obuhvaća primjenu i usporedbu metoda objašnjivosti koje prikazuju doprinos pojedinih dijelova slike predviđanju modela. Cilj je bolje razumjeti ponašanje neuronske mreže i prepoznati moguće oslanjanje na nerelevantne značajke slike.
-Metode objašnjivosti
-Metoda	Opis
-Grad-CAM	Generira toplinsku mapu na temelju aktivacija i gradijenata konvolucijskog sloja.
-Grad-CAM++	Proširuje Grad-CAM drukčijim ponderiranjem gradijenata radi prikaza relevantnih područja.
-Integrated Gradients	Procjenjuje doprinos ulaznih piksela predviđanju u odnosu na referentni ulaz.
-LIME	Objašnjava pojedinačno predviđanje perturbacijom segmenata slike i lokalnom aproksimacijom modela.
-Korištene tehnologije
+# 🩻 Objašnjivost dubokih modela u klasifikaciji medicinskih slika
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![XAI](https://img.shields.io/badge/Explainable%20AI-6A5ACD?style=for-the-badge)
+![ResNet18](https://img.shields.io/badge/ResNet18-0078D4?style=for-the-badge)
+
+## 📖 O projektu
+
+Projekt je izrađen u sklopu kolegija **Računalni vid** na Sveučilištu u Slavonskom Brodu.
+
+Tema projekta obuhvaća primjenu dubokog učenja i objašnjive umjetne inteligencije (Explainable Artificial Intelligence – XAI) u području klasifikacije medicinskih slika, s posebnim naglaskom na analizu rendgenskih snimki pluća.
+
+Za klasifikaciju se koristi konvolucijska neuronska mreža ResNet18, dok se za interpretaciju njezinih predviđanja primjenjuju četiri različite metode objašnjivosti.
+
+## 🎯 Ciljevi projekta
+
+- Implementacija dubokog modela za klasifikaciju medicinskih slika.
+- Primjena arhitekture ResNet18.
+- Evaluacija klasifikacijskih performansi modela.
+- Implementacija četiriju metoda objašnjivosti.
+- Generiranje i vizualizacija toplinskih mapa.
+- Usporedba rezultata različitih XAI metoda.
+- Analiza transparentnosti i ograničenja dubokih modela u medicinskom kontekstu.
+
+## 🧠 Arhitektura modela
+
+Za klasifikaciju rendgenskih snimki pluća koristi se ResNet18 (Residual Neural Network), konvolucijska neuronska mreža koja primjenjuje rezidualne veze radi učinkovitijeg učenja dubokih reprezentacija.
+
+Model je prilagođen binarnoj klasifikaciji:
+
+| Klasa | Opis |
+|-------|------|
+| NORMAL | Snimka označena kao normalna |
+| PNEUMONIA | Snimka označena kao upala pluća |
+
+## 🔍 Metode objašnjivosti (XAI)
+
+U projektu se primjenjuju četiri metode za interpretaciju predviđanja dubokog modela.
+
+| Metoda | Opis |
+|--------|------|
+| Grad-CAM | Generiranje toplinskih mapa korištenjem gradijenata i aktivacija konvolucijskih slojeva. |
+| Grad-CAM++ | Proširena metoda Grad-CAM s poboljšanim ponderiranjem gradijenata. |
+| Integrated Gradients | Analiza doprinosa pojedinih ulaznih značajki predviđanju modela. |
+| LIME | Lokalno objašnjavanje predviđanja perturbacijom i analizom pojedinih segmenata slike. |
+
+Primjenom navedenih metoda istražuje se koja područja rendgenske snimke utječu na predviđanje neuronske mreže.
+
+## ⚙️ Korištene tehnologije
+
 - Python
-- Google Colab / Jupyter Notebook
-- PyTorch i torchvision
+- PyTorch
+- Torchvision
+- Google Colab
+- Jupyter Notebook
 - ResNet18
-- Knjižnice za obradu slike, evaluaciju modela i vizualizaciju rezultata
-Skup podataka
-Projekt je namijenjen radu sa skupom rendgenskih snimki pluća Chest X-Ray Images (Pneumonia). Prije izvođenja eksperimenta na stvarnim snimkama potrebno je provjeriti podrijetlo, uvjete korištenja i podjelu podataka.
-Metodologija
-1. Učitavanje i predobrada slika.
-2. Priprema modela ResNet18 za binarnu klasifikaciju.
-3. Treniranje i validacija modela u odgovarajućem eksperimentalnom načinu.
-4. Evaluacija klasifikacijskih rezultata.
-5. Generiranje vizualnih objašnjenja primjenom četiriju XAI metoda.
-6. Usporedba objašnjenja za iste ulazne slike i ciljnu klasu.
-Evaluacija modela
-Za procjenu klasifikacijskih performansi predviđene su sljedeće metrike:
-- Točnost (Accuracy)
-- Preciznost (Precision)
-- Odziv (Recall)
-- F1-mjera (F1-score)
-- AUROC (Area Under the ROC Curve)
-- Matrica zabune (Confusion Matrix)
-Vizualna usporedba objašnjenja omogućuje analizu područja koja pojedine metode ističu na ulaznim slikama. Rezultate tehničkih provjera na sintetičkim podacima potrebno je razlikovati od rezultata modela na stvarnim medicinskim snimkama.
-Pokretanje projekta
-1. Preuzmite Jupyter bilježnicu (.ipynb) iz repozitorija.
-2. Otvorite Google Colab.
-3. Odaberite File → Upload notebook i učitajte preuzetu bilježnicu.
-4. Provjerite zahtjeve okruženja, konfiguraciju podataka i odabrani način izvođenja prema uputama u bilježnici.
-5. Pokrenite ćelije redoslijedom ili odaberite Runtime → Run all nakon provjere konfiguracije.
-6. Pregledajte generirane rezultate i vizualizacije.
-Ograničenja
-Toplinske mape i ostala XAI objašnjenja ne predstavljaju dokaz medicinske dijagnoze niti potvrdu lokalizacije patoloških promjena. Projekt je obrazovni i istraživački prototip te nije namijenjen kliničkoj primjeni ili donošenju odluka o pacijentima.
-Autorica
-Anamarija Katinić
-Sveučilište u Slavonskom Brodu
-Studij: Informatika i informacijske tehnologije
-Kolegij: Računalni vid
-Akademska godina: 2026./2027.
+- Explainable Artificial Intelligence (XAI)
+
+## 📂 Skup podataka
+
+Projekt je namijenjen analizi skupa podataka Chest X-Ray Images (Pneumonia), koji sadrži rendgenske snimke pluća podijeljene u dvije kategorije: NORMAL i PNEUMONIA.
+
+## 🔄 Metodologija rada
+
+1. Učitavanje skupa podataka.
+2. Predobrada medicinskih slika.
+3. Priprema klasifikacijskog modela ResNet18.
+4. Treniranje i validacija modela.
+5. Evaluacija klasifikacijskih performansi.
+6. Primjena metoda objašnjivosti.
+7. Generiranje vizualnih objašnjenja.
+8. Usporedba i interpretacija rezultata.
+
+## 📊 Evaluacija modela
+
+Za procjenu uspješnosti klasifikacijskog modela koriste se sljedeće evaluacijske metrike:
+
+- Accuracy – točnost
+- Precision – preciznost
+- Recall – odziv
+- F1-score – F1-mjera
+- AUROC – površina ispod ROC krivulje
+- Confusion Matrix – matrica zabune
+
+## 🚀 Pokretanje projekta
+
+1. Preuzmite Jupyter Notebook datoteku iz repozitorija.
+2. Otvorite [Google Colab](https://colab.research.google.com/).
+3. Učitajte preuzetu `.ipynb` datoteku.
+4. Provjerite konfiguraciju i potrebne ovisnosti.
+5. Pokrenite ćelije redoslijedom.
+6. Pregledajte rezultate klasifikacije i generirane vizualizacije XAI metoda.
+
+## ⚠️ Ograničenja projekta
+
+Projekt je razvijen u obrazovne i istraživačke svrhe.
+
+Generirana vizualna objašnjenja ne predstavljaju potvrdu medicinske dijagnoze. Za primjenu modela u stvarnom kliničkom okruženju potrebne su dodatne neovisne validacije i stručna medicinska evaluacija.
+
+## 👩‍💻 Autorica
+
+**Anamarija Katinić**
+
+- Sveučilište u Slavonskom Brodu
+- Studij: Informatika i informacijske tehnologije
+- Kolegij: Računalni vid
+- Akademska godina: 2026./2027.
+
+---
+
+*Computer Vision | Deep Learning | Explainable AI | Medical Image Classification*
